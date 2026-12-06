@@ -126,17 +126,47 @@ Sphinx-VHS adds the following settings to ``conf.py``:
 .. py:data:: vhs_min_version
    :type: str
 
-   Minimum VHS version required to render types.
+   Minimum VHS version required to render tapes.
 
    Default: ``"2.0.0"``.
 
 .. py:data:: vhs_max_version
    :type: str
 
-   Maximum VHS version required to render types. Set to `None` to disable maximum
-   version checking.
+   VHS version must be lower than this one.
 
    Default: ``"3.0.0"``.
+
+.. py:data:: vhs_version
+   :type: str | None
+
+   Exact VHS version to use. When set, `vhs_min_version` and `vhs_max_version`
+   are ignored.
+
+   Default: `None`.
+
+.. py:data:: vhs_ffmpeg_version
+   :type: str | None
+
+   Exact ffmpeg version to use. Can't be combined with `vhs_ffmpeg_min_version`
+   or `vhs_ffmpeg_max_version`. Only recent ffmpeg builds are available
+   for download.
+
+   Default: `None`.
+
+.. py:data:: vhs_ffmpeg_min_version
+   :type: str | None
+
+   Minimum ffmpeg version required, not limited if `None`.
+
+   Default: `None`.
+
+.. py:data:: vhs_ffmpeg_max_version
+   :type: str | None
+
+   ffmpeg version must be lower than this one, not limited if `None`.
+
+   Default: `None`.
 
 .. py:data:: vhs_cwd
    :type: bool

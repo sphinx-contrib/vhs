@@ -314,10 +314,16 @@ def generate_vhs(
     }
 
     if to_render:
+        # python-vhs refuses an exact version together with either bound.
+        version = app.config["vhs_version"]
         try:
             runner = vhs.resolve(
-                min_version=app.config["vhs_min_version"],
-                max_version=app.config["vhs_max_version"],
+                version=version,
+                min_version=None if version else app.config["vhs_min_version"],
+                max_version=None if version else app.config["vhs_max_version"],
+                ffmpeg_version=app.config["vhs_ffmpeg_version"],
+                ffmpeg_min_version=app.config["vhs_ffmpeg_min_version"],
+                ffmpeg_max_version=app.config["vhs_ffmpeg_max_version"],
                 cwd=app.config["vhs_cwd"] or env.srcdir,
                 reporter=ProgressReporter(app.verbosity),
                 install=app.config["vhs_auto_install"],
@@ -494,6 +500,10 @@ def setup(app: sphinx.application.Sphinx):
 
     app.add_config_value("vhs_min_version", "2.0.0", rebuild="env", types=str)
     app.add_config_value("vhs_max_version", "3.0.0", rebuild="env", types=str)
+    app.add_config_value("vhs_version", None, rebuild="env", types=str)
+    app.add_config_value("vhs_ffmpeg_version", None, rebuild="env", types=str)
+    app.add_config_value("vhs_ffmpeg_min_version", None, rebuild="env", types=str)
+    app.add_config_value("vhs_ffmpeg_max_version", None, rebuild="env", types=str)
     app.add_config_value(
         "vhs_auto_install_location",
         None,

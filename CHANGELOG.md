@@ -11,6 +11,8 @@
 
 ### Added
 
+- Added `vhs_version`, `vhs_ffmpeg_version`, `vhs_ffmpeg_min_version` and
+  `vhs_ffmpeg_max_version` settings, passed through to [python-vhs].
 - Added Python 3.15 support.
 
 ### Changed
