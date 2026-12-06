@@ -42,17 +42,15 @@ Tests render real tapes, so they need [`VHS`] too; see below.
 
 ## Build docs
 
-To build docs, you'll need to install a latest [`VHS`] release.
-If you run linux, [`vhs`] (the python wrapper) will download the binaries for you,
-otherwise you will have to install it yourself. Note that if you're running WSL
-or other system that doesn't have a browser,
-you might need to install additional packages:
+To build docs, you'll need [`VHS`] 2.x and ffmpeg.
+If you run linux, [`vhs`] (the python wrapper) will download both for you,
+otherwise you will have to install them yourself.
+
+Downloads go through GitHub's API, which rate-limits anonymous requests.
+Set `GITHUB_TOKEN` to authenticate them; tox passes it through to the tests:
 
 ```shell
-sudo apt-get update
-sudo apt-get install -y \
-    libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
-    libxkbcommon0 libxdamage1 libgbm1 libpango1.0-0 libasound2
+export GITHUB_TOKEN=$(gh auth token)
 ```
 
 After that, use `poe` commands:

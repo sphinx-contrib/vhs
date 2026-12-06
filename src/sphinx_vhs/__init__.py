@@ -76,7 +76,7 @@ def _get_used_files(
 class VhsDirective(SphinxDirective, Figure):
     option_spec = {
         **Figure.option_spec,
-        "format": lambda x: directives.choice(x, ["gif", "svg", "webm", "mp4"]),
+        "format": lambda x: directives.choice(x, ["gif", "webm", "mp4"]),
     }
 
     def run(self):
@@ -314,9 +314,6 @@ def generate_vhs(
     }
 
     if to_render:
-        environ = os.environ.copy()
-        if "READTHEDOCS" in environ:
-            environ["VHS_NO_SANDBOX"] = "true"
         try:
             runner = vhs.resolve(
                 min_version=app.config["vhs_min_version"],
@@ -325,8 +322,6 @@ def generate_vhs(
                 reporter=ProgressReporter(app.verbosity),
                 install=app.config["vhs_auto_install"],
                 cache_path=app.config["vhs_auto_install_location"],
-                env=environ,
-                repo=app.config["vhs_repo"],
             )
         except vhs.VhsError as e:
             raise sphinx.errors.ExtensionError(str(e)) from e
@@ -357,7 +352,7 @@ def generate_vhs(
                 nonl=True,
             )
 
-        if "READTHEDOCS" in environ:
+        if "READTHEDOCS" in os.environ:
             parallel = app.config["vhs_n_jobs_read_the_docs"] or app.parallel or 1
         else:
             parallel = app.config["vhs_n_jobs"] or app.parallel or 1
@@ -497,8 +492,8 @@ def setup(app: sphinx.application.Sphinx):
         text=(visit_video_node_unsupported, None),
     )
 
-    app.add_config_value("vhs_min_version", "0.5.0", rebuild="env", types=str)
-    app.add_config_value("vhs_max_version", "2.0.0", rebuild="env", types=str)
+    app.add_config_value("vhs_min_version", "2.0.0", rebuild="env", types=str)
+    app.add_config_value("vhs_max_version", "3.0.0", rebuild="env", types=str)
     app.add_config_value(
         "vhs_auto_install_location",
         None,
@@ -517,12 +512,11 @@ def setup(app: sphinx.application.Sphinx):
     app.add_config_value(
         "vhs_cleanup_delay", timedelta(days=1), rebuild="env", types=timedelta
     )
-    app.add_config_value("vhs_repo", "charmbracelet/vhs", rebuild="env", types=str)
     app.add_config_value(
         "vhs_format",
         "gif",
         rebuild="env",
-        types=sphinx.config.ENUM("gif", "svg", "webm", "mp4"),
+        types=sphinx.config.ENUM("gif", "webm", "mp4"),
     )
 
     app.add_directive("vhs", VhsDirective)

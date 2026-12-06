@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Breaking
+
+- VHS 2.x is now required: `vhs_min_version` and `vhs_max_version` default to `"2.0.0"`
+  and `"3.0.0"`. Sphinx VHS now uses [python-vhs] 2.
+- Removed the `vhs_repo` setting and the `svg` format. The SVG fork is based on VHS 0.x,
+  which is no longer supported.
+
+### Added
+
+- Added Python 3.15 support.
+
+### Changed
+
+- VHS downloads authenticate GitHub API requests with `$GITHUB_TOKEN` if it's set.
+
 ## [1.5.2] - 2026-05-12
 
 - Bumped dependencies.
@@ -90,5 +105,6 @@
 [1.5.0]: https://github.com/sphinx-contrib/vhs/compare/v1.4.0...v1.5.0
 [1.5.1]: https://github.com/sphinx-contrib/vhs/compare/v1.5.0...v1.5.1
 [1.5.2]: https://github.com/sphinx-contrib/vhs/compare/v1.5.1...v1.5.2
+[python-vhs]: https://github.com/taminomara/python-vhs
 [sphinxcontrib/video]: https://github.com/sphinx-contrib/video/
 [unreleased]: https://github.com/sphinx-contrib/vhs/compare/v1.5.2...HEAD

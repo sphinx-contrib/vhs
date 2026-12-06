@@ -26,7 +26,8 @@ commands = [
         ], extend = true },
     ],
 ]
-pass_env = ["PYTEST*", "COVERAGE*", "PREK_HOME"]
+# python-vhs authenticates its GitHub downloads with GITHUB_TOKEN.
+pass_env = ["PYTEST*", "COVERAGE*", "PREK_HOME", "GITHUB_TOKEN"]
 depends = ["coverage-clean"]
 set_env = { COVERAGE_FILE = ".coverage/data.{envname}" }
 

@@ -69,6 +69,8 @@ jobs:
           path: ""
       - name: Test package
         run: uv run --frozen tox p --skip-env '^(lint|type|type-runtime)$' -- --color=yes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Report coverage
         run: uv run --frozen coverage report
 

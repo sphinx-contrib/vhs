@@ -978,7 +978,7 @@ type = [
 [package.metadata]
 requires-dist = [
     { name = "sphinx", specifier = ">=8.0,<10.0" },
-    { name = "vhs", specifier = ">=1.1.0,<2.0" },
+    { name = "vhs", specifier = ">=2.0.0,<3.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1219,15 +1219,15 @@ wheels = [
 
 [[package]]
 name = "vhs"
-version = "1.1.2"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pygithub" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/10/d3/e01097c1ac58b6aab1cd132dfd94f1ca3de34d277c057e41614a10a5e1be/vhs-1.1.2.tar.gz", hash = "sha256:e2344608f9dda1aa900bfc0e8bc7bc9076bec222e74a8af09aaea2c23024008f", size = 82712, upload-time = "2026-05-12T17:42:42.709Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/61/6b/4d6cdc2c3caf64035504736efed05a12ed4285fe491b2c2fe04145ab8e15/vhs-2.0.0.tar.gz", hash = "sha256:c1301118d5e080c88824777a0c8210c54636b9d39c797de40d68047575509e4d", size = 126043, upload-time = "2026-12-06T05:21:54.057Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/f5/822e1fa7cf8ec36f095f682195ec4964eaadcc8f6ed555258c8c6ae7f326/vhs-1.1.2-py3-none-any.whl", hash = "sha256:a47628f3766f53a30a656f8e3ebb04256b93797fbab9fe1cac6822d023f192e6", size = 10052, upload-time = "2026-05-12T17:42:41.506Z" },
+    { url = "https://files.pythonhosted.org/packages/04/83/5db7d2556cd1b2e8f079cc9244aad960964e87dba49d271342b70858a493/vhs-2.0.0-py3-none-any.whl", hash = "sha256:bd4a3791220ad3865843cbcde83ed550604a2ee266a47e8cdbd0744cd741f2f6", size = 11630, upload-time = "2026-12-06T05:21:53.112Z" },
 ]
 
 [[package]]

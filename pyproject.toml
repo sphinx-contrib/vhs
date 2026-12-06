@@ -25,7 +25,7 @@ classifiers = [
 # Runtime deps: use >=X,<N+1 so Renovate can widen the cap. Add with `uv add`.
 dependencies = [
     "sphinx>=8.0,<10.0",
-    "vhs>=1.1.0,<2.0",
+    "vhs>=2.0.0,<3.0",
 ]
 
 [dependency-groups]

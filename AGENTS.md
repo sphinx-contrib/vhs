@@ -1,7 +1,7 @@
 # Agent context — sphinx-vhs
 
 A Sphinx extension that renders [VHS](https://github.com/charmbracelet/vhs)
-`.tape` files into terminal GIFs (or SVG, WebM, MP4) during a docs build. It
+`.tape` files into terminal GIFs (or WebM, MP4) during a docs build. It
 adds the `vhs` and `vhs-inline` directives; tapes are rendered in parallel
 after the environment is read, cached by tape content, and the VHS binary is
 resolved or downloaded through the [`vhs`](https://github.com/taminomara/python-vhs)
@@ -18,9 +18,10 @@ package. The public surface is `setup()` and the `vhs_*` config values.
   plus `coverage-clean` / `coverage-combine` helpers.
 - Task wrapper: `poe` — recommended convenience layer. Tasks in `poe_tasks.toml` mostly delegate to tox envs.
 - Lint/pre-commit: `prek` (a pre-commit-compatible runner).
-- Tests render real tapes, so they need VHS: on Linux the `vhs` package
-  downloads it from GitHub (rate-limited when unauthenticated); elsewhere,
-  install it yourself.
+- Tests render real tapes, so they need VHS 2.x and ffmpeg: on Linux the `vhs`
+  package downloads both from GitHub; elsewhere, install them yourself. Downloads
+  authenticate with `GITHUB_TOKEN`, which tox passes through; without it, GitHub's
+  API rate limit can fail them.
 
 ## Common commands
 

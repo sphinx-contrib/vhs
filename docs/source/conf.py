@@ -29,7 +29,6 @@ intersphinx_mapping = {
 }
 autodoc_member_order = "bysource"
 nitpick_ignore_regex = [(r"py:class", r".*\.T")]
-vhs_repo = "agentstation/vhs"
 vhs_format = "webm"
 
 # -- Options for HTML output -------------------------------------------------

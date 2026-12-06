@@ -118,41 +118,25 @@ Usage
 .. _figure: https://docutils.sourceforge.io/docs/ref/rst/directives.html#figure
 
 
-.. _rendering-svg:
-
-Rendering SVGs
---------------
-
-There's a `fork of VHS`__ that supports rendering SVGs instead of GIFs. To set it up,
-add the following to your ``conf.py``:
-
-__ https://github.com/agentstation/vhs/
-
-.. code-block:: python
-
-   vhs_repo = "agentstation/vhs"
-   vhs_format = "svg"
-
-
 Settings
 --------
 
 Sphinx-VHS adds the following settings to ``conf.py``:
 
 .. py:data:: vhs_min_version
-   :type: bool
+   :type: str
 
    Minimum VHS version required to render types.
 
-   Default: ``"0.5.0"``.
+   Default: ``"2.0.0"``.
 
 .. py:data:: vhs_max_version
-   :type: bool
+   :type: str
 
    Maximum VHS version required to render types. Set to `None` to disable maximum
    version checking.
 
-   Default: ``"2.0.0"``.
+   Default: ``"3.0.0"``.
 
 .. py:data:: vhs_cwd
    :type: bool
@@ -194,22 +178,8 @@ Sphinx-VHS adds the following settings to ``conf.py``:
    Number of parallel jobs that will be used to render tapes in Read The Docs runners.
    Default is ``8``.
 
-.. py:data:: vhs_repo
-   :type: str
-
-   Repo to download VHS from.
-
 .. py:data:: vhs_format
    :type: str
 
    Format for rendering tapes, default is ``"gif"``. Can be ``"gif"``, ``"mp4"``,
-   ``"webm"``, or ``"svg"`` (see :ref:`rendering-svg`).
-
-
-FAQ
----
-
-**Build fails with `No usable sandbox! Update your kernel...`**
-
-If you're running your build in CI that doesn't enable sandbox API within
-its containers, you can set environment variable ``VHS_NO_SANDBOX=true``.
+   or ``"webm"``.
