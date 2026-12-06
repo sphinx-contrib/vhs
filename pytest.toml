@@ -1,4 +1,6 @@
 [pytest]
 minversion = "9.0"
+asyncio_mode = "auto"
+# Sybil runs the examples in docs and docstrings: see conftest.py.
 addopts = ["--strict-markers", "-p no:doctest"]
-testpaths = ["test", "sphinx_vhs", "docs"]
+testpaths = ["test", "src", "docs"]

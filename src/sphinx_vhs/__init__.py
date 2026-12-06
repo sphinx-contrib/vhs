@@ -11,6 +11,7 @@ import typing as _t
 import urllib.parse
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from importlib.metadata import version as _dist_version
 from multiprocessing.pool import ThreadPool
 
 import docutils.nodes
@@ -30,9 +31,26 @@ from sphinx.util import logging
 from sphinx.util.console import colorize, term_width_line
 from sphinx.util.docutils import SphinxDirective
 
-from sphinx_vhs._version import *  # noqa: F403
+__all__ = [
+    "InlineVhsDirective",
+    "ProcessVhsNodes",
+    "ProgressReporter",
+    "VhsData",
+    "VhsDirective",
+    "clear_unused_files",
+    "depart_video_node_html",
+    "generate_vhs",
+    "merge_used_files",
+    "purge_used_files",
+    "setup",
+    "video_node",
+    "visit_video_node_html",
+    "visit_video_node_unsupported",
+]
 
-vhs._logger = _logger = logging.getLogger("sphinx-vhs")
+__version__ = version = _dist_version("sphinx-vhs")
+
+vhs._logger = _logger = logging.getLogger("sphinx-vhs")  # ty: ignore[invalid-assignment]
 
 
 @dataclass(unsafe_hash=True)
@@ -48,7 +66,7 @@ class VhsData:
 
 def _get_used_files(
     env: sphinx.environment.BuildEnvironment,
-) -> _t.Dict[str, list[VhsData]]:
+) -> dict[str, list[VhsData]]:
     res = collections.defaultdict(list)
     for f in getattr(env, "vhs_used_files", set()):
         res[f.tape_hash].append(f)
@@ -57,7 +75,7 @@ def _get_used_files(
 
 class VhsDirective(SphinxDirective, Figure):
     option_spec = {
-        **Figure.option_spec,  # type: ignore
+        **Figure.option_spec,
         "format": lambda x: directives.choice(x, ["gif", "svg", "webm", "mp4"]),
     }
 
@@ -118,7 +136,7 @@ class VhsDirective(SphinxDirective, Figure):
             return name
 
     def _get_tape_contents(
-        self, path: _t.Optional[pathlib.Path] = None
+        self, path: pathlib.Path | None = None
     ) -> tuple[list[str], pathlib.Path | str]:
         if path is None:
             relpath, abspath = self.env.relfn2path(self.arguments[0])
@@ -138,7 +156,7 @@ class VhsDirective(SphinxDirective, Figure):
                 with path.open() as file:
                     lines = file.read().splitlines()
                     self.state.document.settings.record_dependencies.add(str(path))
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 raise self.error(str(e))
 
         return lines, relpath
@@ -187,13 +205,13 @@ class InlineVhsDirective(VhsDirective):
         return None
 
     def _get_tape_contents(
-        self, path: _t.Optional[pathlib.Path] = None
+        self, path: pathlib.Path | None = None
     ) -> tuple[list[str], pathlib.Path | str]:
         if path:
             return super()._get_tape_contents(path)
 
         self.assert_has_content()
-        lines: list[str] = list(self.content)
+        lines: list[str] = list(self.content.data)
         self.content = docutils.statemachine.StringList()
         return lines, "<inline>"
 
@@ -251,7 +269,7 @@ def clear_unused_files(
 def merge_used_files(
     app: sphinx.application.Sphinx,
     env: sphinx.environment.BuildEnvironment,
-    docnames: _t.List[str],
+    docnames: list[str],
     other: sphinx.environment.BuildEnvironment,
 ):
     if not hasattr(env, "vhs_used_files"):
@@ -329,7 +347,7 @@ def generate_vhs(
             total = len(to_render)
             left = in_progress.total()
             done = total - left
-            tape = f" {sorted(in_progress)[0]}" if in_progress else ""
+            tape = f" {min(in_progress)}" if in_progress else ""
             if left > 1:
                 tape += f" +{left - 1} more"
             _logger.info(
@@ -516,7 +534,7 @@ def setup(app: sphinx.application.Sphinx):
     app.add_post_transform(ProcessVhsNodes)
 
     return {
-        "version": __version__,  # noqa: F405
+        "version": __version__,
         "parallel_read_safe": True,
         "parallel_write_safe": True,
     }

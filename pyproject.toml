@@ -13,6 +13,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Framework :: Sphinx",
     "Framework :: Sphinx :: Extension",
     "Topic :: Software Development :: Documentation",
@@ -21,6 +22,7 @@ classifiers = [
     "Intended Audience :: Developers",
     "Typing :: Typed",
 ]
+# Runtime deps: use >=X,<N+1 so Renovate can widen the cap. Add with `uv add`.
 dependencies = [
     "sphinx>=8.0,<10.0",
     "vhs>=1.1.0,<2.0",
@@ -28,32 +30,26 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    { include-group = "ci" },
-    { include-group = "doc" },
-    { include-group = "lint" },
-    { include-group = "test" },
-]
-test = [
-    "html5lib~=1.1",
-    "pyright==1.1.414",
-    "pytest-cov==7.1.0",
+    "html5lib==1.1",
+    "poethepoet==0.49.0",
+    "prek==0.5.9",
     "pytest==9.2.0",
+    "pytest-asyncio==1.4.1.post1",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.3",
     "sybil==10.1.0",
+    "tox==4.67.15",
+    "tox-uv==1.37.9",
+    { include-group = "type" },
 ]
+# tox's type-runtime env: ty with the runtime deps alone.
+type = ["ty==0.0.96"]
+# Read the Docs installs this group alone; `poe doc` adds it on top of dev.
 doc = [
     "furo==2025.12.19",
     "sphinx==9.1.1",
     "sphinx-autobuild==2025.8.25",
     "sphinx_design==0.8.0",
-]
-lint = [
-    "prek==0.4.5",
-    "ruff==0.15.18",
-]
-ci = [
-    "pytest-cov==7.1.0",
-    "tox==4.67.15",
-    "tox-uv==1.37.9",
 ]
 
 [project.urls]
@@ -63,76 +59,60 @@ Source = "https://github.com/sphinx-contrib/vhs/"
 Changelog = "https://github.com/sphinx-contrib/vhs/blob/main/CHANGELOG.md"
 
 [build-system]
-requires = ["setuptools>=45", "setuptools_scm[toml]>=6.2", "wheel>=0.40"]
+requires = ["setuptools>=68", "setuptools_scm[toml]>=8", "wheel>=0.40"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.setuptools_scm]
-write_to = "sphinx_vhs/_version.py"
+fallback_version = "0.0.0"
 
-[tool.pyright]
-include = ["sphinx_vhs"]
-exclude = [
-    "**/__pycache__",
-    "sphinx_vhs/_version.py",
-]
-typeCheckingMode = "strict"
-pythonVersion = "3.14"
-pythonPlatform = "All"
-
-reportMissingParameterType = "none"
-reportUnknownParameterType = "none"
-reportUnknownVariableType = "none"
-reportUnknownMemberType = "none"
-reportUnknownArgumentType = "none"
-reportUnknownLambdaType = "none"
-reportUnnecessaryIsInstance = "none"
-reportUnnecessaryTypeIgnoreComment = "warning"
-reportPrivateUsage = "none"
-reportUnusedFunction = "none"
-reportConstantRedefinition = "none"
-reportRedeclaration = "none"
-reportDeprecated = "none"
-deprecateTypingAliases = true
+# The version comes from git: the commit and the tags on it key the build.
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
+add-bounds = "major"
 
 [tool.ruff]
-target-version = "py312"
+# The team's policy is in ruff.base.toml. Rules added to `extend-select` or
+# `ignore` here stack on it; any other setting replaces the base's value.
+extend = "ruff.base.toml"
 
 [tool.ruff.lint]
-extend-select = ["I", "INP", "T20", "PT", "RET", "SIM", "SLOT", "RUF022"]
 ignore = [
-    "E402",   # Module level import not at top of file
-    "E722",   # Do not use bare `except`
-    "E741",   # Ambiguous variable name
-    "E731",   # Do not assign a `lambda` expression, use a `def`
-    "PT015",  # Assertion is always `False`
-    "PT011",  # Too broad error type
-    "PT012",  # `pytest.raises()` block should contain a single simple statement
-    "PT017",  # Found assertion on exception `e` in `except` block
-    "RET505", # Unnecessary `else` after `return` statement
-    "RET506", # Unnecessary `else` after `raise` statement
-    "RET507", # Unnecessary `else` after `continue` statement
-    "RET508", # Unnecessary `else` after `break` statement
-    "SIM103", # Return the negated condition directly
-    "SIM105", # Use `contextlib.suppress` instead of `try`-`except`-`pass`
-    "SIM108", # Use ternary operator instead of `if`-`else`-block
-    "SIM114", # Combine `if` branches using logical `or` operator
-    "SIM118", # Use `key in dict` instead of `key in dict.keys()`
+    "B009", # `getattr` with a constant: Sphinx's env declares no `vhs_used_files`
+    "B010", # `setattr` with a constant: same
 ]
-extend-safe-fixes = [
-    "RUF022", # Sort `__all__`.
-    "PT006",  # Rewrite arguments for `pytest.mark.parametrize`.
-]
-future-annotations = true
 
 [tool.ruff.lint.per-file-ignores]
-"test/**/*" = ["T20", "I002", "SIM102", "SIM117"]
-"test/roots/**/*" = ["T20", "I002", "INP001"]
-"docs/**/*" = ["T20", "I002", "INP001"]
-
-[tool.ruff.lint.isort]
-required-imports = ["from __future__ import annotations"]
+"test/**/*" =["T20", "I002", "SIM102", "SIM117"]
+"docs/**/*" = ["T20", "I002"]
 
 [tool.ruff.format]
 docstring-code-format = true
 
-[tool.uv]
-default-groups = ["dev"]
+[tool.ty.src]
+include = ["src", "test"]
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.coverage.run]
+data_file = ".coverage/data"
+source = ["sphinx_vhs"]
+branch = false
+relative_files = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "^\\s*\\.\\.\\.\\s*$",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.coverage.html]
+title = "Sphinx VHS Coverage Report"
