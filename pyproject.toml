@@ -32,22 +32,22 @@ dependencies = [
 dev = [
     "html5lib==1.1",
     "poethepoet==0.49.0",
-    "prek==0.5.9",
+    "prek==0.6.0",
     "pytest==9.2.0",
-    "pytest-asyncio==1.4.1.post1",
+    "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
-    "ruff==0.17.3",
-    "sybil==10.1.0",
-    "tox==4.67.15",
-    "tox-uv==1.37.9",
+    "ruff==0.17.6",
+    "sybil==10.2.0",
+    "tox==4.67.21",
+    "tox-uv==1.37.11",
     { include-group = "type" },
 ]
 # tox's type-runtime env: ty with the runtime deps alone.
-type = ["ty==0.0.96"]
+type = ["ty==1.2.0"]
 # Read the Docs installs this group alone; `poe doc` adds it on top of dev.
 doc = [
     "furo==2025.12.19",
-    "sphinx==9.1.1",
+    "sphinx==9.2.0; python_full_version >= '3.13'",
     "sphinx-autobuild==2025.8.25",
     "sphinx_design==0.8.0",
 ]
